@@ -1,1 +1,294 @@
-متجر لشجن جواهر فري فاير
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WaryStore — شحن جواهر Free Fire</title>
+  <style>
+    :root {
+      --bg: #0c0f17;
+      --card: #151a26;
+      --card-hover: #1c2333;
+      --accent: #ff6b00;
+      --accent-2: #ff9d00;
+      --text: #f3f6fc;
+      --muted: #9aa5b8;
+      --border: #252e42;
+      --success: #16a34a;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+
+    body {
+      background: radial-gradient(circle at top, #1b2236 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+      line-height: 1.55;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      padding: 20px 16px;
+      background: rgba(21, 26, 38, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 107, 0, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 { font-size: 24px; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-num {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d111a;
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input[type="text"]:focus { border-color: var(--accent); }
+
+    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .error-text { color: var(--danger); font-size: 13px; margin-top: 6px; display: none; }
+
+    .packages {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .packages { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .pkg {
+      background: #0d111a;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.18s ease;
+    }
+
+    .pkg:hover { background: var(--card-hover); border-color: #3b4763; }
+
+    .pkg.active {
+      border-color: var(--accent);
+      background: rgba(255, 107, 0, 0.12);
+      box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.35);
+    }
+
+    .diamonds { font-size: 17px; font-weight: 800; color: var(--accent-2); }
+    .price { font-size: 15px; font-weight: 700; margin-top: 4px; color: var(--text); }
+
+    .summary {
+      background: #0d111a;
+      border: 1px dashed #33415c;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .summary-row:last-child { margin-bottom: 0; font-weight: 800; font-size: 16px; color: var(--accent-2); }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: scale(0.99); }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .status-ok {
+      display: block;
+      background: rgba(22, 163, 74, 0.15);
+      border: 1px solid rgba(22, 163, 74, 0.45);
+      color: #86efac;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">شحن فوري عبر Player ID</div>
+      <h1>متجر WaryStore — جواهر Free Fire</h1>
+      <p class="subtitle">اختر باقتك، أدخل معرف اللاعب بدقة، وأتمم الدفع عبر الذهبية أو CIB</p>
+    </header>
+
+    <div class="box">
+      <div class="step-title"><span class="step-num">1</span> أدخل معرف اللاعب (Player ID)</div>
+      <label for="playerId">رقم ID الحساب في لعبة Free Fire</label>
+      <input id="playerId" type="text" inputmode="numeric" maxlength="15" placeholder="مثال: 1234567890" />
+      <div class="hint">تأكد من كتابة الأرقام فقط دون مسافات حتى يصل الشحن للحساب الصحيح.</div>
+      <div id="idError" class="error-text">يرجى إدخال Player ID صحيح (أرقام من 6 إلى 15 رقماً).</div>
+    </div>
+
+    <div class="box">
+      <div class="step-title"><span class="step-num">2</span> اختر باقة الجواهر (بالدينار الجزائري)</div>
+      <div class="packages" id="packagesList"></div>
+    </div>
+
+    <div class="box">
+      <div class="step-title"><span class="step-num">3</span> ملخص الطلب</div>
+      <div class="summary">
+        <div class="summary-row"><span>الباقة المختارة:</span><span id="sumPkg">110 جوهرة</span></div>
+        <div class="summary-row"><span>معرف اللاعب (ID):</span><span id="sumId">غير مدخل</span></div>
+        <div class="summary-row"><span>المبلغ الإجمالي:</span><span id="sumPrice">350 دج</span></div>
+      </div>
+      <button class="btn" id="checkoutBtn" type="button">متابعة للدفع (Chargily Pay)</button>
+      <div id="orderStatus" class="status-msg"></div>
+    </div>
+
+    <footer>جميع الحقوق محفوظة © WaryStore</footer>
+  </div>
+
+  <script>
+    // يمكنك تعديل الباقات والأسعار بالدينار الجزائري (DZD) من هنا بسهولة
+    const PACKAGES = [
+      { id: "ff_110", diamonds: "110 جوهرة", priceDzd: 350 },
+      { id: "ff_231", diamonds: "231 جوهرة", priceDzd: 700 },
+      { id: "ff_583", diamonds: "583 جوهرة", priceDzd: 1700 },
+      { id: "ff_1188", diamonds: "1,188 جوهرة", priceDzd: 3400 },
+      { id: "ff_2420", diamonds: "2,420 جوهرة", priceDzd: 6800 },
+      { id: "ff_weekly", diamonds: "بطاقة أسبوعية", priceDzd: 550 }
+    ];
+
+    let selectedPkg = PACKAGES[0];
+    const packagesEl = document.getElementById("packagesList");
+    const playerIdEl = document.getElementById("playerId");
+    const idErrorEl = document.getElementById("idError");
+    const sumPkgEl = document.getElementById("sumPkg");
+    const sumIdEl = document.getElementById("sumId");
+    const sumPriceEl = document.getElementById("sumPrice");
+    const statusEl = document.getElementById("orderStatus");
+
+    function renderPackages() {
+      packagesEl.innerHTML = "";
+      PACKAGES.forEach((pkg) => {
+        const card = document.createElement("div");
+        card.className = "pkg" + (pkg.id === selectedPkg.id ? " active" : "");
+        card.innerHTML = `<div class="diamonds">${pkg.diamonds}</div><div class="price">${pkg.priceDzd} دج</div>`;
+        card.addEventListener("click", () => {
+          selectedPkg = pkg;
+          renderPackages();
+          updateSummary();
+        });
+        packagesEl.appendChild(card);
+      });
+    }
+
+    function updateSummary() {
+      const cleanId = playerIdEl.value.trim();
+      sumPkgEl.textContent = selectedPkg.diamonds;
+      sumIdEl.textContent = cleanId ? cleanId : "غير مدخل";
+      sumPriceEl.textContent = `${selectedPkg.priceDzd} دج`;
+    }
+
+    playerIdEl.addEventListener("input", () => {
+      playerIdEl.value = playerIdEl.value.replace(/[^0-9]/g, "");
+      idErrorEl.style.display = "none";
+      updateSummary();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const cleanId = playerIdEl.value.trim();
+      if (!/^\d{6,15}$/.test(cleanId)) {
+        idErrorEl.style.display = "block";
+        playerIdEl.focus();
+        return;
+      }
+
+      statusEl.className = "status-msg status-ok";
+      statusEl.innerHTML = `
+        تم تجهيز الطلب بنجاح:<br>
+        • Player ID: <strong>${cleanId}</strong><br>
+        • الباقة: <strong>${selectedPkg.diamonds}</strong> (${selectedPkg.priceDzd} دج)<br>
+        الخطوة التالية: ربط هذا الزر بالخادم الخلفي لبوابة <strong>Chargily Pay</strong> ثم <strong>SEAGM / Smile.One</strong>.
+      `;
+    });
+
+    renderPackages();
+    updateSummary();
+  </script>
+</body>
+</html>
