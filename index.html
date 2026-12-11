@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+here<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WaryStore — شحن جواهر Free Fire</title>
+  <title>WaryStore — شحن Free Fire و PUBG Mobile</title>
   <style>
     :root {
       --bg: #0c0f17;
@@ -18,25 +18,33 @@
       --danger: #ef4444;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
 
     body {
-      background: radial-gradient(circle at top, #1b2236 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #1b2236 0%, var(--bg) 62%);
       color: var(--text);
       min-height: 100vh;
       padding: 20px 14px 48px;
       line-height: 1.55;
     }
 
-    .container { max-width: 680px; margin: 0 auto; }
+    .container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
 
     header {
       text-align: center;
       padding: 20px 16px;
-      background: rgba(21, 26, 38, 0.85);
+      background: rgba(21, 26, 38, 0.9);
       border: 1px solid var(--border);
       border-radius: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .badge {
@@ -51,8 +59,15 @@
       margin-bottom: 8px;
     }
 
-    h1 { font-size: 24px; margin-bottom: 6px; }
-    .subtitle { color: var(--muted); font-size: 14px; }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
 
     .box {
       background: var(--card);
@@ -65,7 +80,7 @@
     .step-title {
       font-size: 15px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -82,9 +97,54 @@
       justify-content: center;
       font-size: 13px;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
-    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .game-card {
+      background: #0d111a;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: 0.18s ease;
+      text-align: center;
+    }
+
+    .game-card:hover {
+      border-color: #3c4b6e;
+      background: var(--card-hover);
+    }
+
+    .game-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.25);
+    }
+
+    .game-card img {
+      width: 100%;
+      height: 125px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .game-name {
+      padding: 10px 8px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
 
     input[type="text"] {
       width: 100%;
@@ -97,10 +157,22 @@
       outline: none;
     }
 
-    input[type="text"]:focus { border-color: var(--accent); }
+    input[type="text"]:focus {
+      border-color: var(--accent);
+    }
 
-    .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
-    .error-text { color: var(--danger); font-size: 13px; margin-top: 6px; display: none; }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 13px;
+      margin-top: 6px;
+      display: none;
+    }
 
     .packages {
       display: grid;
@@ -109,20 +181,25 @@
     }
 
     @media (min-width: 520px) {
-      .packages { grid-template-columns: repeat(3, 1fr); }
+      .packages {
+        grid-template-columns: repeat(3, 1fr);
+      }
     }
 
     .pkg {
       background: #0d111a;
       border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 14px 10px;
+      padding: 12px 10px;
       text-align: center;
       cursor: pointer;
       transition: 0.18s ease;
     }
 
-    .pkg:hover { background: var(--card-hover); border-color: #3b4763; }
+    .pkg:hover {
+      background: var(--card-hover);
+      border-color: #3b4763;
+    }
 
     .pkg.active {
       border-color: var(--accent);
@@ -130,8 +207,27 @@
       box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.35);
     }
 
-    .diamonds { font-size: 17px; font-weight: 800; color: var(--accent-2); }
-    .price { font-size: 15px; font-weight: 700; margin-top: 4px; color: var(--text); }
+    .pkg-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    .amount {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-2);
+    }
+
+    .price {
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
 
     .summary {
       background: #0d111a;
@@ -148,7 +244,12 @@
       margin-bottom: 6px;
     }
 
-    .summary-row:last-child { margin-bottom: 0; font-weight: 800; font-size: 16px; color: var(--accent-2); }
+    .summary-row:last-child {
+      margin-bottom: 0;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--accent-2);
+    }
 
     .btn {
       width: 100%;
@@ -162,7 +263,9 @@
       cursor: pointer;
     }
 
-    .btn:active { transform: scale(0.99); }
+    .btn:active {
+      transform: scale(0.99);
+    }
 
     .status-msg {
       margin-top: 12px;
@@ -191,26 +294,41 @@
   <div class="container">
     <header>
       <div class="badge">شحن فوري عبر Player ID</div>
-      <h1>متجر WaryStore — جواهر Free Fire</h1>
-      <p class="subtitle">اختر باقتك، أدخل معرف اللاعب بدقة، وأتمم الدفع عبر الذهبية أو CIB</p>
+      <h1>متجر WaryStore</h1>
+      <p class="subtitle">اختر اللعبة، أدخل الـ ID بدقة، واختر باقتك بالدينار الجزائري</p>
     </header>
 
     <div class="box">
-      <div class="step-title"><span class="step-num">1</span> أدخل معرف اللاعب (Player ID)</div>
-      <label for="playerId">رقم ID الحساب في لعبة Free Fire</label>
+      <div class="step-title"><span class="step-num">1</span> اختر اللعبة</div>
+      <div class="games-grid">
+        <div class="game-card active" data-game="freefire" onclick="selectGame('freefire')">
+          <img src="freefire.jpg" alt="Free Fire" />
+          <div class="game-name">Free Fire (جواهر)</div>
+        </div>
+        <div class="game-card" data-game="pubg" onclick="selectGame('pubg')">
+          <img src="pubg.jpg" alt="PUBG Mobile" />
+          <div class="game-name">PUBG Mobile (UC)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <div class="step-title"><span class="step-num">2</span> أدخل معرف اللاعب (Player ID)</div>
+      <label id="idLabel" for="playerId">رقم ID حساب Free Fire</label>
       <input id="playerId" type="text" inputmode="numeric" maxlength="15" placeholder="مثال: 1234567890" />
-      <div class="hint">تأكد من كتابة الأرقام فقط دون مسافات حتى يصل الشحن للحساب الصحيح.</div>
+      <div class="hint">أدخل الأرقام فقط دون مسافات للتأكد من وصول الشحن إلى الحساب الصحيح.</div>
       <div id="idError" class="error-text">يرجى إدخال Player ID صحيح (أرقام من 6 إلى 15 رقماً).</div>
     </div>
 
     <div class="box">
-      <div class="step-title"><span class="step-num">2</span> اختر باقة الجواهر (بالدينار الجزائري)</div>
+      <div class="step-title"><span class="step-num">3</span> اختر الباقة (بالدينار الجزائري)</div>
       <div class="packages" id="packagesList"></div>
     </div>
 
     <div class="box">
-      <div class="step-title"><span class="step-num">3</span> ملخص الطلب</div>
+      <div class="step-title"><span class="step-num">4</span> ملخص الطلب</div>
       <div class="summary">
+        <div class="summary-row"><span>اللعبة:</span><span id="sumGame">Free Fire</span></div>
         <div class="summary-row"><span>الباقة المختارة:</span><span id="sumPkg">110 جوهرة</span></div>
         <div class="summary-row"><span>معرف اللاعب (ID):</span><span id="sumId">غير مدخل</span></div>
         <div class="summary-row"><span>المبلغ الإجمالي:</span><span id="sumPrice">350 دج</span></div>
@@ -223,31 +341,75 @@
   </div>
 
   <script>
-    // يمكنك تعديل الباقات والأسعار بالدينار الجزائري (DZD) من هنا بسهولة
-    const PACKAGES = [
-      { id: "ff_110", diamonds: "110 جوهرة", priceDzd: 350 },
-      { id: "ff_231", diamonds: "231 جوهرة", priceDzd: 700 },
-      { id: "ff_583", diamonds: "583 جوهرة", priceDzd: 1700 },
-      { id: "ff_1188", diamonds: "1,188 جوهرة", priceDzd: 3400 },
-      { id: "ff_2420", diamonds: "2,420 جوهرة", priceDzd: 6800 },
-      { id: "ff_weekly", diamonds: "بطاقة أسبوعية", priceDzd: 550 }
-    ];
+    const GAMES = {
+      freefire: {
+        name: "Free Fire",
+        image: "freefire.jpg",
+        label: "رقم ID حساب Free Fire",
+        packages: [
+          { id: "ff_110", label: "110 جوهرة", priceDzd: 350 },
+          { id: "ff_231", label: "231 جوهرة", priceDzd: 700 },
+          { id: "ff_583", label: "583 جوهرة", priceDzd: 1700 },
+          { id: "ff_1188", label: "1,188 جوهرة", priceDzd: 3400 },
+          { id: "ff_2420", label: "2,420 جوهرة", priceDzd: 6800 },
+          { id: "ff_weekly", label: "بطاقة أسبوعية", priceDzd: 550 }
+        ]
+      },
+      pubg: {
+        name: "PUBG Mobile",
+        image: "pubg.jpg",
+        label: "رقم ID حساب PUBG Mobile",
+        packages: [
+          { id: "pubg_60", label: "60 UC", priceDzd: 320 },
+          { id: "pubg_325", label: "325 UC", priceDzd: 1550 },
+          { id: "pubg_660", label: "660 UC", priceDzd: 3050 },
+          { id: "pubg_1800", label: "1,800 UC", priceDzd: 7900 },
+          { id: "pubg_3850", label: "3,850 UC", priceDzd: 15800 },
+          { id: "pubg_8100", label: "8,100 UC", priceDzd: 31500 }
+        ]
+      }
+    };
 
-    let selectedPkg = PACKAGES[0];
+    let currentGameKey = "freefire";
+    let selectedPkg = GAMES.freefire.packages[0];
+
     const packagesEl = document.getElementById("packagesList");
     const playerIdEl = document.getElementById("playerId");
+    const idLabelEl = document.getElementById("idLabel");
     const idErrorEl = document.getElementById("idError");
+    const sumGameEl = document.getElementById("sumGame");
     const sumPkgEl = document.getElementById("sumPkg");
     const sumIdEl = document.getElementById("sumId");
     const sumPriceEl = document.getElementById("sumPrice");
     const statusEl = document.getElementById("orderStatus");
 
+    function selectGame(gameKey) {
+      currentGameKey = gameKey;
+      const game = GAMES[gameKey];
+      selectedPkg = game.packages[0];
+
+      document.querySelectorAll(".game-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.game === gameKey);
+      });
+
+      idLabelEl.textContent = game.label;
+      statusEl.style.display = "none";
+      renderPackages();
+      updateSummary();
+    }
+
     function renderPackages() {
+      const game = GAMES[currentGameKey];
       packagesEl.innerHTML = "";
-      PACKAGES.forEach((pkg) => {
+
+      game.packages.forEach((pkg) => {
         const card = document.createElement("div");
         card.className = "pkg" + (pkg.id === selectedPkg.id ? " active" : "");
-        card.innerHTML = `<div class="diamonds">${pkg.diamonds}</div><div class="price">${pkg.priceDzd} دج</div>`;
+        card.innerHTML = `
+          <img class="pkg-thumb" src="${game.image}" alt="${game.name}" />
+          <div class="amount">${pkg.label}</div>
+          <div class="price">${pkg.priceDzd} دج</div>
+        `;
         card.addEventListener("click", () => {
           selectedPkg = pkg;
           renderPackages();
@@ -258,8 +420,10 @@
     }
 
     function updateSummary() {
+      const game = GAMES[currentGameKey];
       const cleanId = playerIdEl.value.trim();
-      sumPkgEl.textContent = selectedPkg.diamonds;
+      sumGameEl.textContent = game.name;
+      sumPkgEl.textContent = selectedPkg.label;
       sumIdEl.textContent = cleanId ? cleanId : "غير مدخل";
       sumPriceEl.textContent = `${selectedPkg.priceDzd} دج`;
     }
@@ -271,7 +435,9 @@
     });
 
     document.getElementById("checkoutBtn").addEventListener("click", () => {
+      const game = GAMES[currentGameKey];
       const cleanId = playerIdEl.value.trim();
+
       if (!/^\d{6,15}$/.test(cleanId)) {
         idErrorEl.style.display = "block";
         playerIdEl.focus();
@@ -281,8 +447,9 @@
       statusEl.className = "status-msg status-ok";
       statusEl.innerHTML = `
         تم تجهيز الطلب بنجاح:<br>
+        • اللعبة: <strong>${game.name}</strong><br>
         • Player ID: <strong>${cleanId}</strong><br>
-        • الباقة: <strong>${selectedPkg.diamonds}</strong> (${selectedPkg.priceDzd} دج)<br>
+        • الباقة: <strong>${selectedPkg.label}</strong> (${selectedPkg.priceDzd} دج)<br>
         الخطوة التالية: ربط هذا الزر بالخادم الخلفي لبوابة <strong>Chargily Pay</strong> ثم <strong>SEAGM / Smile.One</strong>.
       `;
     });
