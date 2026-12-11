@@ -42,7 +42,6 @@
       display: none !important;
     }
 
-    /* الصفحة الأولى: واجهة المتجر واختيار ماذا يشحن */
     .store-hero {
       background: rgba(20, 25, 36, 0.92);
       border: 1px solid var(--border);
@@ -111,8 +110,9 @@
 
     .product-card img {
       width: 100%;
-      height: 175px;
+      height: 205px;
       object-fit: cover;
+      object-position: center 75%;
       display: block;
       background: #0d111a;
     }
@@ -149,7 +149,6 @@
       cursor: pointer;
     }
 
-    /* الصفحة الثانية: صفحة الشحن الخاصة باللعبة المختارة */
     .topbar {
       display: flex;
       align-items: center;
@@ -351,11 +350,10 @@
 </head>
 <body>
   <div class="container">
-    <!-- الصفحة الأولى: المتجر واختيار ماذا يشحن -->
     <section id="homePage">
       <div class="store-hero">
         <div class="pill">WaryStore • شحن رقمي سريع</div>
-        <h1>مرحباً بك في متجر WaryStore</h1>
+        <h1 id="pageMainTitle">مرحباً بك في متجر WaryStore</h1>
         <p class="subtitle">اختر الخدمة التي تريد شحنها للانتقال إلى صفحة الكميات والأسعار بالدينار الجزائري</p>
       </div>
 
@@ -385,7 +383,6 @@
       </div>
     </section>
 
-    <!-- الصفحة الثانية: صفحة اختيار الكمية والسعر وإدخال ID -->
     <section id="gamePage" class="hidden">
       <div class="topbar">
         <button class="back-btn" type="button" onclick="goHome()">← العودة للمتجر</button>
@@ -473,11 +470,12 @@
     const idErrorEl = document.getElementById("idError");
     const statusBoxEl = document.getElementById("statusBox");
 
-    function openGamePage(gameKey) {
+    function openGamePage(gameKey, updateHash = true) {
       activeGameKey = gameKey;
       const item = CATALOG[gameKey];
       activePkg = item.packages[0];
 
+      document.title = `WaryStore — ${item.title}`;
       document.getElementById("topGameTag").textContent = item.tag;
       document.getElementById("bannerImg").src = item.img;
       document.getElementById("bannerTitle").textContent = item.title;
@@ -489,16 +487,35 @@
 
       homePageEl.classList.add("hidden");
       gamePageEl.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
 
+      if (updateHash) {
+        history.pushState({ game: gameKey }, "", `#${gameKey}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
       renderPackages();
       updateSummary();
     }
 
-    function goHome() {
+    function goHome(updateHash = true) {
+      document.title = "WaryStore — متجر الشحن";
       gamePageEl.classList.add("hidden");
       homePageEl.classList.remove("hidden");
+
+      if (updateHash) {
+        history.pushState({}, "", window.location.pathname);
+      }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncRouteFromUrl() {
+      const hash = window.location.hash.replace("#", "");
+      if (hash === "freefire" || hash === "pubg") {
+        openGamePage(hash, false);
+      } else {
+        goHome(false);
+      }
     }
 
     function renderPackages() {
@@ -555,6 +572,9 @@
         • السعر: <strong>${activePkg.priceDzd} دج</strong>
       `;
     });
+
+    window.addEventListener("popstate", syncRouteFromUrl);
+    syncRouteFromUrl();
   </script>
 </body>
 </html>
