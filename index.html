@@ -470,7 +470,7 @@
     const idErrorEl = document.getElementById("idError");
     const statusBoxEl = document.getElementById("statusBox");
 
-    function openGamePage(gameKey, updateHash = true) {
+    function openGamePage(gameKey, updateUrl = true) {
       activeGameKey = gameKey;
       const item = CATALOG[gameKey];
       activePkg = item.packages[0];
@@ -488,8 +488,8 @@
       homePageEl.classList.add("hidden");
       gamePageEl.classList.remove("hidden");
 
-      if (updateHash) {
-        history.pushState({ game: gameKey }, "", `#${gameKey}`);
+      if (updateUrl) {
+        history.pushState({ game: gameKey }, "", `/${gameKey}`);
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -497,22 +497,22 @@
       updateSummary();
     }
 
-    function goHome(updateHash = true) {
+    function goHome(updateUrl = true) {
       document.title = "WaryStore — متجر الشحن";
       gamePageEl.classList.add("hidden");
       homePageEl.classList.remove("hidden");
 
-      if (updateHash) {
-        history.pushState({}, "", window.location.pathname);
+      if (updateUrl) {
+        history.pushState({}, "", "/");
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function syncRouteFromUrl() {
-      const hash = window.location.hash.replace("#", "");
-      if (hash === "freefire" || hash === "pubg") {
-        openGamePage(hash, false);
+      const path = window.location.pathname.replace(/^\/+|\/+$/g, "");
+      if (path === "freefire" || path === "pubg") {
+        openGamePage(path, false);
       } else {
         goHome(false);
       }
